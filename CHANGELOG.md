@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - Bus stop device for the stop chosen in the configuration: minutes before the next bus and list of the next departures, from the open GTFS timetable of the TUB network (theoretical times, downloaded once a day and kept in `/data`).
@@ -26,4 +28,5 @@ the notes of the version's GitHub Release.
 
 - Template demo code: demo devices, Open-Meteo weather example, their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-tub-saint-brieuc/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-tub-saint-brieuc/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-tub-saint-brieuc/releases/tag/v1.1.0
