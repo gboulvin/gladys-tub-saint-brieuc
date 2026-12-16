@@ -1,8 +1,6 @@
 # TUB Saint-Brieuc
 
-Réseau de Saint-Brieuc
-
-_Intégration TUB Saint-Brieuc pour Gladys Assistant._
+Next buses of your stop on the TUB network of Saint-Brieuc (theoretical timetable, open GTFS data).
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
