@@ -12,6 +12,18 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the TUB Saint-Brieuc integration, created from the Gladys JavaScript template.
+- Bus stop device for the stop chosen in the configuration: minutes before the next bus and list of the next departures, from the open GTFS timetable of the TUB network (theoretical times, downloaded once a day and kept in `/data`).
+- `bus_approaching` scene trigger, fired once per bus within the alert delay.
+- `get_next_departure` and `refresh_timetable` scene actions, `next_departures` dashboard widget, `test_timetable` configuration action.
+- Manifest texts and documentation in English, French, German and Spanish; cover image drawn for the integration.
+
+### Changed
+
+- SDK `@gladysassistant/integration-sdk` checked at its latest version (0.16.1, already used).
+- Manifest: `transports` is `cloud`, `countries` is `FR` (so `gladys_version` is `>=5.3.0`).
+
+### Removed
+
+- Template demo code: demo devices, Open-Meteo weather example, their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-tub-saint-brieuc/commits/main
