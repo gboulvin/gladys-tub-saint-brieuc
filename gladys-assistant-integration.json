@@ -8,8 +8,8 @@
     "de": "Nächste Busse an Ihrer Haltestelle im TUB-Netz Saint-Brieuc",
     "es": "Próximos autobuses de su parada de la red TUB de Saint-Brieuc"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-tub-saint-brieuc:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/gboulvin/gladys-tub-saint-brieuc:1.1.1",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tub-saint-brieuc/main/cover.png",
   "categories": ["transport"],
