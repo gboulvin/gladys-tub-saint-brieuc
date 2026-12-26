@@ -72,21 +72,29 @@ export function parseGtfsTime(value) {
   return h * 3600 + m * 60 + s;
 }
 
+// Built once: an Intl formatter holds native memory the GC does not see, so
+// creating one at every call grows the container's memory.
+const PARTS_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIME_ZONE,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+});
+const CLOCK_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
 /** Offset of Europe/Paris from UTC at a given instant, in milliseconds. */
 function zoneOffsetMs(epoch) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: TIME_ZONE,
-      hourCycle: 'h23',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-    })
-      .formatToParts(new Date(epoch))
-      .map((p) => [p.type, Number(p.value)]),
+    PARTS_FORMATTER.formatToParts(new Date(epoch)).map((p) => [p.type, Number(p.value)]),
   );
   const asUtc = Date.UTC(
     parts.year,
@@ -115,12 +123,7 @@ export function parisEpoch({ y, m, d }, seconds) {
 
 /** "HH:MM" in Paris time. */
 export function formatClock(epoch) {
-  return new Intl.DateTimeFormat('fr-FR', {
-    timeZone: TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(new Date(epoch));
+  return CLOCK_FORMATTER.format(new Date(epoch));
 }
 
 const dateKey = ({ y, m, d }) => `${y}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`;
